@@ -14,3 +14,6 @@ LOT_1/
 *.part
 __pycache__/
 .DS_Store
+
+# Aperçus générés (JSON, figures)
+arkindex_apercu/
