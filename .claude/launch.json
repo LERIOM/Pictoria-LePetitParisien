@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "suivi",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["suivi.py"],
+      "port": 8765
+    }
+  ]
+}

@@ -17,3 +17,9 @@ __pycache__/
 
 # Aperçus générés (JSON, figures)
 arkindex_apercu/
+
+# Illustrations découpées récupérées depuis Arkindex
+illustrations_arkindex/
+
+# Environnement Python local
+.venv/
