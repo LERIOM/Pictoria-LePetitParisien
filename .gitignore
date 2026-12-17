@@ -23,3 +23,7 @@ illustrations_arkindex/
 
 # Environnement Python local
 .venv/
+
+# Résultats de similarite.py
+similarite_out/
+similarite_test/

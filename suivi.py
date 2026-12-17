@@ -16,6 +16,8 @@ from urllib.parse import unquote, urlparse
 
 import requests
 
+import visionneuse
+
 PORT = 8765
 RACINE = os.path.dirname(os.path.abspath(__file__))
 TOTAL_PAGES = 338
@@ -98,7 +100,7 @@ def lighton():
 
 def eval_ocr():
     """Taux d'erreur de l'OCR Gallica sur l'échantillon transcrit à la main."""
-    f = chemin("evaluation_ocr", "echantillon_gallica.json")
+    f = chemin("docs", "evaluation_ocr", "echantillon_gallica.json")
     if not os.path.exists(f):
         return None
     if _cache.get("eval_m") == os.path.getmtime(f):
@@ -138,8 +140,27 @@ def illustrations_recentes(n=12):
     return [os.path.relpath(f, chemin("illustrations_arkindex")) for f in fichiers if "bandeau" not in f][:n]
 
 
+def similarite():
+    """Avancement de similarite.py (journal similarite_complet.log) puis bilan de similarite_out/resultats.json."""
+    out = {"lignes": [], "bilan": None, "evaluation": None}
+    f = chemin("similarite_complet.log")
+    if os.path.exists(f):
+        out["lignes"] = [l.rstrip() for l in open(f, encoding="utf-8", errors="replace") if l.strip()][-4:]
+    r = chemin("similarite_out", "resultats.json")
+    if os.path.exists(r) and (not os.path.exists(f) or os.path.getmtime(r) >= os.path.getmtime(f) - 5):
+        if _cache.get("sim_m") != os.path.getmtime(r):
+            j = json.load(open(r))
+            ev = j["evaluation"]
+            _cache.update(sim={"bilan": j["bilan"], "duree": j["duree_minutes"],
+                               "evaluation": {k: ev[k] for k in ev if k not in ("detail", "note")}},
+                          sim_m=os.path.getmtime(r))
+        out.update(_cache["sim"])
+    return out
+
+
 def etat():
     return {
+        "similarite": similarite(),
         "heure": datetime.now().strftime("%H:%M:%S"),
         "images": {"faits": compter("petit_parisien_1940/*/page_*.jpg"), "total": TOTAL_PAGES},
         "alto": {"faits": compter("alto_1940/*/page_*.xml"), "total": TOTAL_PAGES},
@@ -197,7 +218,18 @@ async function maj(){
  <div class="note">On garde l'OCR Gallica (ALTO) : il donne déjà le texte et sa position (bloc, ligne, mot) dans la page.</div></section>`;
  else h+=`<section class="carte"><h2>4 · OCR Arkindex (LightOn)</h2><table>${d.lighton.map(p=>`<tr><td>${p.lien?`<a href="${p.lien}" target="_blank">${p.nom}</a>`:p.nom}</td><td>${badge(p.etat)}</td>
  <td class="note">${p.debut?'démarré '+p.debut+' UTC':p.cree?'créé '+p.cree+' UTC':(p.detail||'')}${p.fin?' · fini '+p.fin:''}</td></tr>`).join('')}</table></section>`;
- if(d.ocr){const o=d.ocr;h+=`<section class="carte large"><h2>5 · Qualité de l'OCR Gallica (${o.blocs.length} blocs tirés au hasard, ${o.mots} mots relus à la main)</h2>
+ const s=d.similarite||{};
+ if(s.bilan){const b=s.bilan,e=s.evaluation;h+=`<section class="carte large"><h2>5 · Similarité journal ↔ originaux <span class="badge b-ok">terminé</span></h2>
+ <div style="display:flex;gap:40px;flex-wrap:wrap"><div><div class="grand">${b.originaux_retrouves} <small>/ ${b.originaux} originaux retrouvés</small></div></div>
+ <div><div class="grand">${b.illustrations_avec_original} <small>/ ${b.illustrations} illustrations reliées</small></div></div>
+ <div><div class="grand">${b.paires_validees} <small>paires (${b.dont_variantes} variantes, ${b.illustrations_montages} montages)</small></div></div>
+ <div><div class="grand">${e.retrouves_le_bon_jour} <small>/ ${e.originaux_dates_dans_la_periode} originaux datés retrouvés le bon jour</small></div></div></div>
+ <div class="note">Calculé en ${s.duree} min, résultat dans <code>similarite_out/resultats.json</code>.</div>
+ <p style="margin:12px 0 0;font-size:16px"><a href="/similarite">Ouvrir la table lumineuse pour voir chaque paire</a></p></section>`}
+ else if((s.lignes||[]).length) h+=`<section class="carte large"><h2>5 · Similarité journal ↔ originaux <span class="badge b-run">en cours</span></h2>
+ <pre style="margin:0;font-size:12px;white-space:pre-wrap">${s.lignes.join('\\n')}</pre>
+ <p style="margin:10px 0 0"><a href="/similarite">Voir les paires du test dans la table lumineuse</a></p></section>`;
+ if(d.ocr){const o=d.ocr;h+=`<section class="carte large"><h2>6 · Qualité de l'OCR Gallica (${o.blocs.length} blocs tirés au hasard, ${o.mots} mots relus à la main)</h2>
  <div style="display:flex;gap:40px;flex-wrap:wrap"><div><div class="grand">${f1(o.cer_txt)}</div><div class="note">caractères faux, texte courant</div></div>
  <div><div class="grand">${f1(o.wer_txt)}</div><div class="note">mots faux, texte courant</div></div>
  <div><div class="grand">${f1(o.cer)}</div><div class="note">caractères faux, petites annonces comprises</div></div></div>
@@ -224,6 +256,15 @@ class Gestion(BaseHTTPRequestHandler):
             return self.envoyer(200, "text/html; charset=utf-8", PAGE.encode())
         if url == "/etat.json":
             return self.envoyer(200, "application/json", json.dumps(etat(), ensure_ascii=False).encode())
+        if url == "/similarite":
+            return self.envoyer(200, "text/html; charset=utf-8", visionneuse.PAGE.encode())
+        if url == "/similarite.json":
+            return self.envoyer(200, "application/json", json.dumps(visionneuse.donnees(), ensure_ascii=False).encode())
+        if url.startswith("/original/") and url.endswith(".jpg"):
+            grand = "grand=1" in (urlparse(self.path).query or "")
+            data = visionneuse.vignette(unquote(url[len("/original/"):-4]), 2200 if grand else 1000)
+            if data:
+                return self.envoyer(200, "image/jpeg", data)
         if url.startswith("/img/"):
             base = os.path.realpath(chemin("illustrations_arkindex"))
             f = os.path.realpath(os.path.join(base, unquote(url[5:])))

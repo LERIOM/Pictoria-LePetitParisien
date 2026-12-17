@@ -1,0 +1,9 @@
+# Similarité (similarite.py)
+torch>=2.4
+transformers>=4.45
+numpy>=1.26
+pillow>=10
+opencv-python-headless>=4.9
+
+# Téléchargement Gallica et Arkindex (autres scripts)
+requests>=2.31
