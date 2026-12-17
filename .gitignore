@@ -1,0 +1,16 @@
+# Jeton API Arkindex : ne jamais le committer
+.arkindex_token
+
+# Images téléchargées
+petit_parisien_1940/
+petit_parisien_1940_iiif/
+alto_1940/
+
+# Corpus d'originaux (Archives nationales, 1,7 Go) : hors git
+LOT_1/
+
+# Journaux de téléchargement et fichiers temporaires
+*.log
+*.part
+__pycache__/
+.DS_Store
