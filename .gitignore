@@ -27,3 +27,16 @@ illustrations_arkindex/
 # Résultats de similarite.py
 similarite_out/
 similarite_test/
+contexte_test/
+contexte_v2/
+planches_pdf/
+
+# Présentation : images et fichiers générés (les scripts restent dans git)
+presentation/images/
+presentation/chiffres.json
+presentation/*.pptx
+
+# Rendu pour les archivistes : tableur (dérivé de LOT_1), présentation et exemple hors git ; le LISEZ-MOI et la liste à relire restent
+rendu_archivistes/**/*.xlsx
+rendu_archivistes/**/*.pptx
+rendu_archivistes/**/*.pdf
