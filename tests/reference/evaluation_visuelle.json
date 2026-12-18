@@ -1,0 +1,422 @@
+{
+ "FRAN_0568_000043_L": {
+  "groupe": "dev",
+  "candidate": {
+   "intitule": "Groupe en blouses blanches examinant une radiographie près d'un lit",
+   "ce_qu_on_voit": "Scène d'intérieur dans une salle aux lits alignés, avec des fenêtres à petits carreaux au fond. Au centre, un homme adulte en blouse blanche lève une radiographie à contre-jour et la montre du doigt, tandis qu'une autre radiographie est tenue devant lui. Autour de lui, une dizaine d'adultes en blouses blanches, hommes et une femme aux cheveux sombres, regardent le cliché ; à droite de l'image, une femme porte une coiffe blanche couvrant la tête. À gauche de l'image, une personne est allongée dans un lit sous des draps blancs, un bras posé sur la couverture, et des chemises ou enveloppes de clichés sont posées sur le lit. Le chiffre « 44 » est inscrit à la main en blanc dans le coin supérieur gauche de la plaque.",
+   "texte_lisible": [
+    "44"
+   ],
+   "incertitudes": "Le visage et l'âge de la personne allongée dans le lit ne sont pas visibles ; certaines personnes à l'arrière-plan sont partiellement cachées, ce qui empêche un décompte exact.",
+   "alertes": [],
+   "cout_dollars": 0.0221
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0153
+  }
+ },
+ "FRAN_0568_000122_L": {
+  "groupe": "test",
+  "candidate": {
+   "intitule": "Trois sportifs en maillots rayés posant contre un mur de briques",
+   "ce_qu_on_voit": "Trois hommes adultes posent debout côte à côte, en plan en pied, devant un bâtiment bas en briques avec portes et fenêtres, sur un sol de gravier jonché de feuilles. Ils portent des maillots clairs à larges rayures horizontales et à col, des shorts sombres, des chaussettes rayées et des chaussures à crampons lacées ; celui de gauche a les bras croisés, celui du milieu passe un bras autour des épaules de ses voisins. Ils sourient face à l'objectif. À l'arrière-plan à gauche, quelques personnes en manteau et un enfant se tiennent près d'arbres. Des zones d'émulsion arrachées, en blanc, masquent une partie de la scène à gauche, en haut et en bas de l'image.",
+   "texte_lisible": [],
+   "incertitudes": "Des inscriptions manuscrites figurent sur la plaque : un numéro en haut à droite et des mots verticaux sur les bords gauche et droit, ainsi qu'en haut au centre, illisibles avec certitude. Les manques d'émulsion cachent une partie des jambes de l'homme de gauche et des personnes de l'arrière-plan.",
+   "alertes": [],
+   "cout_dollars": 0.0223
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0202
+  }
+ },
+ "FRAN_0568_000046_L": {
+  "groupe": "dev",
+  "candidate": {
+   "intitule": "Enfant sur un âne sellé dans une allée arborée, avec deux adultes",
+   "ce_qu_on_voit": "En extérieur, dans une allée de terre bordée d'arbres, un enfant en pull à carreaux, culotte courte et chaussettes hautes est assis sur un âne clair sellé, posé sur une couverture à carreaux. À gauche de l'âne, une femme adulte en long manteau clair tend les mains vers l'enfant ; à droite, un homme adulte en casquette, écharpe à rayures, veste et pantalon côtelé tient la bride de l'âne. Au premier plan, une bicyclette d'enfant munie de roulettes stabilisatrices est arrêtée sur le sol. À droite de l'image, deux autres ânes sont attachés près d'un tronc d'arbre entouré d'une grille métallique, au-dessus d'une grille circulaire au sol. Au fond de l'allée, quelques silhouettes sont assises sur des bancs ; le chiffre manuscrit « 47 » est inscrit en haut à gauche de la plaque.",
+   "texte_lisible": [
+    "47"
+   ],
+   "incertitudes": "Les personnes à l'arrière-plan, à gauche de l'image, sont floues et leur nombre exact est incertain.",
+   "alertes": [],
+   "cout_dollars": 0.0225
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0208
+  }
+ },
+ "FRAN_0568_000029_L": {
+  "groupe": "dev",
+  "candidate": {
+   "intitule": "Foule dense d'hommes coiffés devant des rangées de guichets en plein air",
+   "ce_qu_on_voit": "Vue plongeante prise depuis un toit, en extérieur, sur une foule très dense d'adultes, en grande majorité des hommes portant casquettes, chapeaux et manteaux sombres ; beaucoup tiennent ou lisent des feuillets de papier. Au premier plan à gauche, on voit le toit en planches d'une construction et un tuyau de cheminée au centre ; à gauche, une cabane en bois. Au milieu de l'image s'alignent des rangées de baraques basses à guichets, dont l'une porte l'enseigne « CHEZ JEAN » ; au-delà s'étend un terrain dégagé bordé de barrières blanches, avec quelques personnes dispersées. À l'arrière-plan, des arbres, des immeubles et une haute tour métallique se détachent sous un ciel nuageux ; un drapeau ou fanion pend sur le bord droit. Le chiffre manuscrit « 28 » est inscrit en blanc en haut à gauche de la plaque.",
+   "texte_lisible": [
+    "28",
+    "CHEZ JEAN"
+   ],
+   "incertitudes": "Les autres enseignes des baraques sont trop petites pour être lues ; le motif du drapeau à droite n'est pas distinct. Le chiffre « 28 » est écrit à l'envers sur la plaque.",
+   "alertes": [],
+   "cout_dollars": 0.0236
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0207
+  }
+ },
+ "FRAN_0568_000082_L": {
+  "groupe": "dev",
+  "candidate": {
+   "intitule": "Déchargement d'un camion chargé de choux dans une rue animée",
+   "ce_qu_on_voit": "Photographie en extérieur, en noir et blanc, montrant l'arrière ouvert d'un camion à ridelles à claire-voie rempli d'un énorme tas de choux. Sur le chargement, deux hommes adultes manipulent les choux : l'un en pull et pantalon clair, l'autre de dos en veste et pantalon clairs. Au premier plan, un autre tas de choux occupe le bas de l'image, derrière lequel apparaît un homme en casquette ; autour du camion se tient une dizaine d'hommes, plusieurs coiffés de bérets ou de casquettes, certains flous au premier plan à gauche et à droite. À l'arrière-plan s'élèvent des immeubles d'habitation à plusieurs étages avec volets et balcons, dont une façade porte des inscriptions commerciales. Le numéro « 83 » est inscrit à la main, à l'envers, en haut à gauche de la plaque.",
+   "texte_lisible": [
+    "83",
+    "ETABts",
+    "ETABts"
+   ],
+   "incertitudes": "Les inscriptions sur la façade à droite sont partiellement lisibles (« ETAB… ») ; d'autres lettres plus petites sur cette façade sont illisibles. Les personnes au premier plan à gauche et à droite sont floues.",
+   "alertes": [],
+   "cout_dollars": 0.0228
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0152
+  }
+ },
+ "FRAN_0568_000033_L": {
+  "groupe": "dev",
+  "candidate": {
+   "intitule": "Foule de passants devant un monument à arche murée et étayée",
+   "ce_qu_on_voit": "Vue extérieure en plein jour, avec de fortes ombres portées sur la chaussée, d'une place où une foule d'adultes en manteaux, chapeaux et tailleurs marche devant un grand monument de pierre sculpté. L'arche centrale du monument est remplie d'un étayage en poutres de bois et murée à sa base par un mur de briques et une palissade en planches ; les piliers portent des trophées sculptés en haut-relief. À droite de l'image, des immeubles d'habitation à plusieurs étages portent des enseignes commerciales peintes, dont « ELBEUF TAILLEUR », « COURS DE COIFFURE » et « CHAUSSURES ANDRÉ ». À gauche de l'image, un landau est visible près des passants, et à droite une bicyclette apparaît au bord du cadre. Le chiffre « 32 » est inscrit à la main, à l'envers, dans le coin supérieur gauche de la plaque.",
+   "texte_lisible": [
+    "32",
+    "ELBEUF TAILLEUR",
+    "MASSAGE",
+    "COURS DE COIFFURE",
+    "MANUCURE",
+    "ANDRE LE CHAUSSEUR SACHANT CHAUSSER",
+    "LE CHAUSSEUR SACHANT CHAUSSER",
+    "CHAUSSURES",
+    "ANDRE",
+    "DAMES",
+    "BOVA",
+    "STAR",
+    "POUR"
+   ],
+   "incertitudes": "Plusieurs petites inscriptions sur les façades et les affiches collées sur la palissade sont trop petites ou floues pour être lues ; l'enseigne au-dessus de la boutique de chaussures est partiellement coupée (« ANDRE LE CHAUSSEUR SAC… »).",
+   "alertes": [],
+   "cout_dollars": 0.0259
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0207
+  }
+ },
+ "FRAN_0568_000159_L": {
+  "groupe": "dev",
+  "candidate": {
+   "intitule": "Portrait photographique en buste d'un homme en costume et cravate",
+   "ce_qu_on_voit": "La plaque reproduit un tirage photographique posé sur un support clair : un portrait en buste d'un homme adulte, cadré de trois quarts, sur fond sombre uni. L'homme est chauve sur le dessus du crâne, avec des cheveux courts sur les côtés, et regarde vers l'objectif. Il porte une veste sombre, une chemise blanche à col et une cravate sombre à rayures claires. En bas à droite du tirage figure la signature de studio « Harcourt ». En haut à droite de la plaque, un numéro manuscrit « 120 » est inscrit à l'envers.",
+   "texte_lisible": [
+    "Harcourt",
+    "120"
+   ],
+   "incertitudes": "Le numéro manuscrit en haut à droite est inscrit à l'envers ; sa lecture « 120 » reste à confirmer.",
+   "alertes": [],
+   "cout_dollars": 0.0201
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0151
+  }
+ },
+ "FRAN_0568_000130_L": {
+  "groupe": "dev",
+  "candidate": {
+   "intitule": "Match de football, gardien plongeant devant le but, tribune pleine",
+   "ce_qu_on_voit": "Photographie en extérieur d'un match de football sur un terrain gazonné, prise au ras du sol près d'un poteau de but avec son filet, visible à droite de l'image. Au centre, un gardien en maillot clair et bonnet plonge au sol vers le ballon, face à un joueur adulte en maillot blanc et short sombre qui frappe ou vient de frapper la balle. Une dizaine d'autres joueurs adultes en maillot sombre ou clair et short sont répartis sur le terrain, ainsi qu'un homme en tenue sombre au second plan. À l'arrière-plan, une grande tribune couverte occupée par une foule porte une rangée de panneaux publicitaires sur son toit ; une piste longe le terrain. Le numéro « 131 » et une inscription manuscrite sont portés en haut de la plaque.",
+   "texte_lisible": [
+    "131",
+    "BELLE JARDINIERE",
+    "BRAMPTON",
+    "RENOLD",
+    "DUBONNET",
+    "\"HUTCHINSON\"",
+    "\"CAMPARI\""
+   ],
+   "incertitudes": "L'inscription manuscrite en haut de la plaque, au centre, est illisible ; les petits textes sous les panneaux publicitaires et les lettres à l'extrémité gauche du toit sont trop flous pour être lus.",
+   "alertes": [],
+   "cout_dollars": 0.0234
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0202
+  }
+ },
+ "FRAN_0568_000237_L": {
+  "groupe": "test",
+  "candidate": {
+   "intitule": "Homme âgé à canne descendant d'une automobile, accueilli par un homme en habit",
+   "ce_qu_on_voit": "Scène en extérieur, dans une cour pavée de gravier devant un bâtiment classique à hautes fenêtres cintrées et lanternes murales. Au centre, une personne âgée en pardessus long, chapeau mou, lunettes et moustache, s'appuyant sur une canne, se tient devant la portière ouverte d'une grande berline sombre. À sa gauche dans l'image, un homme adulte en habit à queue-de-pie, chemise et nœud papillon blancs, tient la portière de la voiture. Une silhouette est visible assise à l'intérieur de la berline, derrière la vitre. À l'arrière-plan à gauche, deux autres automobiles sont stationnées dans la cour.",
+   "texte_lisible": [
+    "8238"
+   ],
+   "incertitudes": "Le numéro manuscrit en haut à gauche de la plaque est inscrit à l'envers ; sa lecture « 8238 » est incertaine. La personne assise dans la voiture est trop sombre pour être décrite. La plaque d'immatriculation de la voiture à gauche est illisible.",
+   "alertes": [],
+   "cout_dollars": 0.022
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0154
+  }
+ },
+ "FRAN_0568_000240_L": {
+  "groupe": "dev",
+  "candidate": {
+   "intitule": "Bananier en fleur sous la verrière d'une serre",
+   "ce_qu_on_voit": "Vue en contre-plongée d'un grand bananier aux larges feuilles nervurées, photographié en intérieur sous une serre. Au centre de l'image, sous la couronne de feuilles, pend une inflorescence avec ses bractées et de petites fleurs. Derrière les feuillages, on distingue la charpente métallique et la toiture vitrée de la serre, qui laisse passer une lumière vive. Au premier plan, en bas et à droite de l'image, de longues feuilles étroites et arquées ainsi que des palmes d'autres plantes croisent le cadre. Aucune personne n'est visible.",
+   "texte_lisible": [
+    "571"
+   ],
+   "incertitudes": "Le numéro manuscrit en haut à droite de la plaque est écrit à l'envers ou en miroir ; la lecture « 571 » n'est pas certaine. Une inscription manuscrite verticale, le long du bord droit de l'image, est trop pâle pour être lue avec certitude.",
+   "alertes": [],
+   "cout_dollars": 0.0271
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0149
+  }
+ },
+ "FRAN_0568_000153_L": {
+  "groupe": "test",
+  "candidate": {
+   "intitule": "Enfants jouant autour d'un tas de sable dans un parc arboré",
+   "ce_qu_on_voit": "Photographie en extérieur, de jour, dans une allée de parc bordée de grands arbres feuillus et d'une haie taillée à droite de l'image. Au premier plan, une dizaine d'enfants, en manteaux, culottes courtes, robes et chaussettes hautes, jouent autour d'un tas de sable ; l'un est assis au sol, d'autres sont debout ou penchés, et une pelle et un seau sont posés par terre. À gauche de l'image, un enfant penché creuse le sol avec un outil. À l'arrière-plan, une vingtaine d'adultes, surtout des femmes en manteau et chapeau, sont assis sur des chaises et des bancs, certains tricotant, à côté de plusieurs landaus et poussettes à droite de l'image. Plus loin dans l'allée, d'autres enfants et adultes circulent, dont un enfant à bicyclette.",
+   "texte_lisible": [
+    "154",
+    "Parc Monceau"
+   ],
+   "incertitudes": "Le numéro « 154 » en haut à gauche est inscrit à la main en écriture inversée. L'inscription manuscrite en bas de la plaque, « Parc Monceau », est partiellement effacée et sa lecture reste incertaine. Les bords gauche et inférieur de l'image sont flous et partiellement masqués par des formes sombres.",
+   "alertes": [],
+   "cout_dollars": 0.03
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0184
+  }
+ },
+ "FRAN_0568_000296_L": {
+  "groupe": "dev",
+  "candidate": {
+   "intitule": "Homme portant une bicyclette sur l'épaule dans un talus herbeux",
+   "ce_qu_on_voit": "Un homme adulte coiffé d'un béret, vêtu d'un pull en grosse maille, d'un foulard au cou et d'un pantalon, est penché en avant au milieu d'herbes hautes sur une pente. Il porte une bicyclette retournée sur l'épaule, roue avant, garde-boue, selle et pédales visibles au-dessus de lui. Ses mains s'agrippent aux herbes du talus devant lui. En arrière-plan, un chemin de terre étroit longe un autre talus herbeux, la scène est en extérieur et vue en plongée. Une inscription manuscrite figure en bas à droite de la plaque.",
+   "texte_lisible": [
+    "We"
+   ],
+   "incertitudes": "Le haut de la plaque est altéré par des taches claires qui masquent une partie de l'arrière-plan ; le bord gauche est également voilé. L'inscription manuscrite en bas à droite est partiellement lisible.",
+   "alertes": [],
+   "cout_dollars": 0.0212
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0222
+  }
+ },
+ "FRAN_0568_000267_L": {
+  "groupe": "test",
+  "candidate": {
+   "intitule": "Femme levant la main dans une salle d'audience lambrissée, entourée d'hommes en robe",
+   "ce_qu_on_voit": "Intérieur d'une salle aux murs entièrement lambrissés de bois sculpté, avec une porte à panneaux au centre et une applique murale en haut à droite. Au premier plan à droite, une femme adulte en chapeau rond et manteau sombre à poil frisé, un sac en cuir serré sous le bras, se tient debout derrière une barre en bois et lève une main ouverte. Derrière elle, un homme adulte à lunettes en robe noire et rabat blanc se tient debout, des papiers à la main ; à gauche de l'image, un autre homme à lunettes en robe et rabat blanc est assis à un pupitre, penché sur des papiers. À l'arrière-plan, derrière une cloison de bois, une dizaine de personnes sont assises ou debout, dont plusieurs hommes en uniforme et képi à gauche et des hommes en civil à droite. Plan d'ensemble en noir et blanc, avec un numéro manuscrit en haut à gauche et une inscription manuscrite en bas à gauche, écrits sur la plaque.",
+   "texte_lisible": [
+    "247"
+   ],
+   "incertitudes": "L'inscription manuscrite en écriture cursive en bas à gauche de la plaque est difficilement lisible et n'est pas recopiée. Les personnes de l'arrière-plan à droite sont floues et partiellement masquées, leur nombre exact est incertain.",
+   "alertes": [],
+   "cout_dollars": 0.0315
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0206
+  }
+ },
+ "FRAN_0568_000278_L": {
+  "groupe": "test",
+  "candidate": {
+   "intitule": "Un enfant et un adulte boxant sur un ring en salle",
+   "ce_qu_on_voit": "Photographie en intérieur, cadrée en plan d'ensemble sur un coin de ring de boxe entouré de cordes, devant un mur sombre surmonté de deux cadres accrochés en haut de l'image. À gauche de l'image, un enfant vêtu d'un pull à col roulé, d'un short, de chaussettes retroussées et de chaussures lacées porte des gants de boxe et tend un bras vers son adversaire. À droite de l'image, un homme adulte en maillot sans manches, short, chaussettes et chaussures de boxe montantes se tient en garde, gants levés devant lui. Le sol du ring est clair et marqué de traces. Un numéro manuscrit est inscrit en blanc dans le coin supérieur gauche de la plaque.",
+   "texte_lisible": [],
+   "incertitudes": "Le numéro manuscrit en haut à gauche de la plaque est tracé à l'envers ou de façon peu nette (lecture possible « 873 » ou « 878 ») et n'est pas recopié avec certitude. L'âge du garçon à gauche se situe entre enfant et adolescent. Les cadres en haut de l'image sont coupés et leur contenu n'est pas visible.",
+   "alertes": [],
+   "cout_dollars": 0.0306
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0157
+  }
+ },
+ "FRAN_0568_000317_L": {
+  "groupe": "dev",
+  "candidate": {
+   "intitule": "Foule de visiteurs dans une allée de cimetière, devant un monument sculpté",
+   "ce_qu_on_voit": "Vue extérieure en plongée d'une allée pavée de cimetière bordée de chapelles funéraires, de tombes et de grands arbres, avec une lumière diffuse et brumeuse de jour. Au centre de l'image se dresse un haut monument funéraire en pierre orné de figures sculptées en relief, avec à sa base une figure assise et drapée. Une foule d'adultes et quelques enfants, vêtus de manteaux sombres et coiffés de chapeaux, circulent dans l'allée et autour du monument ; certaines femmes portent un sac à main. Au premier plan, en bas de l'image, des fleurs floues occupent le bord inférieur, et des arbustes taillés bordent l'allée à droite. Un numéro manuscrit « 317 » figure en haut à gauche de la plaque et une inscription manuscrite est tracée en bas de la plaque.",
+   "texte_lisible": [
+    "317"
+   ],
+   "incertitudes": "L'inscription manuscrite en bas de la plaque est floue et partiellement masquée par les fleurs du premier plan, elle n'est pas lisible avec certitude. Le détail des figures sculptées du monument est peu net.",
+   "alertes": [],
+   "cout_dollars": 0.0274
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0152
+  }
+ },
+ "FRAN_0568_000327_L": {
+  "groupe": "test",
+  "candidate": {
+   "intitule": "Jockey à cheval sur une pelouse, spectateurs accoudés à une barrière",
+   "ce_qu_on_voit": "Photographie en extérieur, de jour, prise depuis l'arrière d'une barrière métallique blanche à barreaux verticaux qui traverse toute l'image. Au centre, un jockey en casquette, casaque claire et culotte blanche monte un cheval sombre sur une pelouse ; un tapis de selle porte le chiffre « 2 ». Trois adultes sont vus de dos derrière la barrière : à gauche de l'image un homme en manteau à carreaux et chapeau, accoudé à la barrière, et à côté de lui, au bord gauche, une personne en manteau sombre, partiellement coupée par le cadre ; à droite de l'image un homme en long manteau et chapeau, les mains posées sur la barrière. À l'arrière-plan s'étendent des arbres en partie dénudés, une haie, une rangée de silhouettes lointaines et des immeubles sous un ciel clair et brumeux. Un numéro manuscrit « 327 » est inscrit en haut à gauche de la plaque.",
+   "texte_lisible": [
+    "327",
+    "2"
+   ],
+   "incertitudes": "La silhouette au bord gauche de l'image est coupée par le cadre et ses gestes sont peu lisibles. La rangée de silhouettes au loin, derrière la haie, est trop floue pour être comptée ou décrite. Le dessin de la casaque du jockey n'est pas distinct.",
+   "alertes": [],
+   "cout_dollars": 0.0237
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0153
+  }
+ },
+ "FRAN_0568_000371_L": {
+  "groupe": "test",
+  "candidate": {
+   "intitule": "Homme manipulant un livre derrière un comptoir de librairie",
+   "ce_qu_on_voit": "Intérieur d'une librairie, cadrage à mi-corps : un homme adulte, cheveux courts plaqués, vêtu d'une veste à carreaux, d'une chemise claire et d'une cravate, se tient derrière un comptoir en bois et tient un volume clair à reliure souple qu'il regarde. Sur le comptoir sont alignés des livres posés debout, à couverture claire, et à gauche de l'image s'entassent des piles de livres, des images et un chapeau. Le fond est entièrement occupé par des rayonnages chargés de livres, à droite des volumes reliés à dos sombres ornés, à gauche des livres brochés à couvertures claires, dont certains illustrés. Un chiffre manuscrit « 37 » est inscrit à l'envers en haut à gauche de la plaque.",
+   "texte_lisible": [
+    "37"
+   ],
+   "incertitudes": "Les titres des livres sur le comptoir et dans les rayonnages sont illisibles ; un fragment de mot sur une couverture en bas à droite (« ...ronc... ») est incomplet. L'objet sombre posé derrière les livres du comptoir est trop peu visible pour être identifié.",
+   "alertes": [],
+   "cout_dollars": 0.0223
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0152
+  }
+ },
+ "FRAN_0568_000380_L": {
+  "groupe": "test",
+  "candidate": {
+   "intitule": "Quatre personnes assises sur des bancs dans un couloir carrelé",
+   "ce_qu_on_voit": "Intérieur : quatre adultes sont assis sur des banquettes en bois le long des murs d'un couloir ou d'une salle d'attente au sol carrelé à motifs d'étoiles. À droite de l'image, deux personnes âgées portant des lunettes rondes et des bonnets sombres regardent l'objectif ; l'une est enveloppée dans un grand châle à franges et tient une canne et un sac à main, l'autre porte un manteau sombre, une écharpe, des gants tricotés à motif en zigzag et un sac sur les genoux. À gauche de l'image, un homme en manteau sombre et foulard à pois, une cigarette aux lèvres, tourne la tête vers les personnes de droite ; à côté de lui, une femme en manteau clair et chapeau regarde dans l'autre direction. Un appareil d'éclairage ou un objet métallique est fixé au mur en haut à droite, et un pilier sombre sépare les deux groupes.",
+   "texte_lisible": [
+    "380"
+   ],
+   "incertitudes": "Le numéro « 380 », écrit à l'envers, est inscrit sur la plaque en haut à gauche. La nature exacte de l'objet fixé au mur en haut à droite n'est pas identifiable.",
+   "alertes": [],
+   "cout_dollars": 0.0228
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0153
+  }
+ },
+ "FRAN_0568_000400_L": {
+  "groupe": "test",
+  "candidate": {
+   "intitule": "Femmes faisant de la gymnastique avec des briques devant un bâtiment",
+   "ce_qu_on_voit": "En extérieur, sur un sol de terre battue, une dizaine de femmes adultes alignées en rang tiennent chacune une brique à bout de bras au-dessus de la tête, une jambe fléchie vers l'avant. Elles portent des shorts ou jupes-culottes sombres, des chemisiers ou tricots clairs et des chaussures claires, certaines avec des chaussettes hautes. Derrière elles, un bâtiment moderne à grands piliers de briques comporte des escaliers et des coursives à garde-corps métalliques. Accoudées à ces garde-corps, plusieurs dizaines de femmes adultes, en robes ou blouses, regardent l'exercice. Le numéro « 400 » est inscrit à la main, en écriture inversée, en haut à gauche de la plaque.",
+   "texte_lisible": [
+    "400"
+   ],
+   "incertitudes": "Le bord droit de la plaque est légèrement abîmé ; certains visages des spectatrices au fond à droite sont peu nets.",
+   "alertes": [],
+   "cout_dollars": 0.0213
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0151
+  }
+ },
+ "FRAN_0568_000344_L": {
+  "groupe": "test",
+  "candidate": {
+   "intitule": "Course hippique sur gazon, jockeys vus de dos au départ",
+   "ce_qu_on_voit": "Photographie en extérieur, par temps couvert : une demi-douzaine de chevaux montés par des jockeys en casaque et casquette galopent sur une piste en herbe, vus de dos. Au-dessus d'eux, plusieurs rubans tendus et reliés par des attaches traversent l'image en diagonale. À l'arrière-plan, une foule se tient derrière une barrière blanche, devant des tribunes, une tour avec une horloge à droite de l'image et une rangée d'arbres. Les jockeys portent des casaques claires, sombres ou rayées et des culottes claires. Le numéro « 344 » est inscrit à la main en haut à gauche de la plaque, suivi d'une inscription manuscrite à peine lisible.",
+   "texte_lisible": [
+    "344"
+   ],
+   "incertitudes": "L'inscription manuscrite à côté du numéro « 344 » est trop pâle pour être recopiée avec certitude. Un chiffre sur un tapis de selle à gauche n'est pas lisible avec certitude. Le cadran de la tour à droite est trop petit pour être lu.",
+   "alertes": [],
+   "cout_dollars": 0.0316
+  },
+  "juge": {
+   "affirmations_fausses": [],
+   "identifications_non_prouvees": [],
+   "manques_importants": [],
+   "verdict": "correct",
+   "cout_dollars": 0.0225
+  }
+ }
+}

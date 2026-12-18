@@ -2,7 +2,10 @@
 Récupère depuis Arkindex les illustrations (éléments `figure`) d'un numéro, découpées
 en résolution d'origine par le serveur d'images d'Arkindex, avec leur contexte.
 
-Usage : python3 recuperer_illustrations.py 1940-10-09
+Usage : python3 code/recuperer_illustrations.py 1940-10-09
+        python3 code/recuperer_illustrations.py 1940-10-08 --local   numéro absent d'Arkindex au format du pipeline
+                                                                (8 octobre, importé en PDF) : découpe locale
+                                                                d'après l'ALTO Gallica et la page d'origine
 
 Sortie : illustrations_arkindex/<date>/
   p<page>_<nom>.jpg   l'illustration découpée
@@ -71,7 +74,40 @@ def main(jour):
     print(f"{len(index)} illustrations -> {sortie}/ (index.json pour les légendes)")
 
 
+def main_local(jour, sortie_racine=SORTIE):
+    import glob
+    from PIL import Image
+    import alto_arkindex as A
+    sortie = os.path.join(sortie_racine, jour)
+    os.makedirs(sortie, exist_ok=True)
+    index = []
+    for chemin_alto in sorted(glob.glob(os.path.join("alto_1940", jour, "page_*.xml"))):
+        n = int(os.path.basename(chemin_alto)[5:7])
+        page = A.lire_page(chemin_alto)
+        liens = A.relier(page, premiere_page=(n == 1))
+        blocs = {b["id"]: b for b in page["blocs"]}
+        with Image.open(os.path.join("petit_parisien_1940", jour, f"page_{n:02d}.jpg")) as im:
+            for il in page["illustrations"]:
+                lien = liens[il["id"]]
+                nom = "bandeau-titre" if lien["role"] == "bandeau-titre" else il["id"].split("_")[-1]   # PAG_1_IL000002
+                fichier = f"p{n}_{nom}.jpg"
+                poly = A.polygone(il["rect"], im.width, im.height)
+                chemin = os.path.join(sortie, fichier)
+                if not os.path.exists(chemin):
+                    im.crop((poly[0][0], poly[0][1], poly[2][0], poly[2][1])).save(chemin, "JPEG", quality=92)
+                index.append({
+                    "fichier": fichier, "page": n, "nom": nom, "element": None, "iiif": None, "polygone": poly,
+                    "legende_probable": blocs[lien["legende"]]["texte"] if lien["legende"] else None,
+                    "titre_au_dessus": blocs[lien["titre"]]["texte"] if lien["titre"] else None,
+                    "source": "découpé localement depuis l'ALTO (numéro importé en PDF dans Arkindex)",
+                })
+    with open(os.path.join(sortie, "index.json"), "w") as f:
+        json.dump(index, f, ensure_ascii=False, indent=1)
+    print(f"{len(index)} illustrations découpées localement -> {sortie}/")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit(f"Usage : python3 {sys.argv[0]} AAAA-MM-JJ")
-    main(sys.argv[1])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 1:
+        sys.exit(f"Usage : python3 {sys.argv[0]} AAAA-MM-JJ [--local]")
+    (main_local if "--local" in sys.argv else main)(args[0])

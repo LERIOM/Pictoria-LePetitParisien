@@ -7,3 +7,8 @@ opencv-python-headless>=4.9
 
 # Téléchargement Gallica et Arkindex (autres scripts)
 requests>=2.31
+
+# Contexte des photos (contexte_v2.py, tests/)
+anthropic>=2.22
+rapidfuzz>=3
+openpyxl>=3.1      # écriture du tableur enrichi (excel_descriptions.py)

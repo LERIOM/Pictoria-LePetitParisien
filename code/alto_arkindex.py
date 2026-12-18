@@ -2,8 +2,8 @@
 Prépare l'envoi des ALTO Gallica vers Arkindex et relie les illustrations à leur texte.
 
 Usage :
-  python3 alto_arkindex.py apercu      -> arkindex_apercu/<date>.json (ce qui serait envoyé) + bilan
-  python3 alto_arkindex.py originaux   -> retrouve dans les ALTO les photos datées de LOT_1
+  python3 code/alto_arkindex.py apercu      -> arkindex_apercu/<date>.json (ce qui serait envoyé) + bilan
+  python3 code/alto_arkindex.py originaux   -> retrouve dans les ALTO les photos datées de LOT_1
 
 Rien n'est envoyé à Arkindex : ce script produit les éléments, polygones, transcriptions
 et métadonnées tels que les attendent les opérations CreateElements, CreateTranscriptions

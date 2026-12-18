@@ -2,7 +2,7 @@
 Télécharge Le Petit Parisien (oct.-déc. 1940) par les API officielles de Gallica
 (passerelle openapi.bnf.fr, qui remplace les anciennes adresses gallica.bnf.fr).
 
-Usage : python3 petit_parisien_1940.py MODE
+Usage : python3 code/petit_parisien_1940.py MODE
   highres : images précalculées (~1024 px de large), le plus rapide
   iiif    : IIIF Image v3 plafonnée par la BnF à 1500 px par côté
   tuiles  : résolution d'origine, recomposée à partir de régions IIIF de 1500 px max

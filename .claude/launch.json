@@ -3,8 +3,10 @@
   "configurations": [
     {
       "name": "suivi",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["suivi.py"],
+      "runtimeExecutable": "/Users/antoine/Documents/Claude/Pictoria-LePetitParisien/.venv/bin/python",
+      "runtimeArgs": [
+        "code/suivi.py"
+      ],
       "port": 8765
     }
   ]
