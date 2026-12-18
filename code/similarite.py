@@ -3,9 +3,9 @@ Similarité entre les illustrations du Petit Parisien (oct.-déc. 1940) et les p
 originales des Archives nationales (LOT_1).
 
 Usage :
-  python similarite.py                      # tout le calcul, résultat dans similarite_out/resultats.json
-  python similarite.py --dates 1940-10-13,1940-10-14 --modele facebook/dinov2-small   # essai rapide
-  python similarite.py --planches           # ajoute des images côte à côte des paires validées
+  python code/similarite.py                      # tout le calcul, résultat dans similarite_out/resultats.json
+  python code/similarite.py --dates 1940-10-13,1940-10-14 --modele facebook/dinov2-small   # essai rapide
+  python code/similarite.py --planches           # ajoute des images côte à côte des paires validées
 
 Entrées (chemins relatifs au dossier du script, modifiables par option) :
   illustrations_arkindex/<date>/*.jpg + index.json   illustrations découpées (recuperer_illustrations.py)
@@ -32,8 +32,8 @@ from datetime import datetime
 import numpy as np
 from PIL import Image, ImageDraw, ImageFile, ImageFilter
 
-RACINE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, RACINE)
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # racine du projet (ce script est dans code/)
+sys.path.insert(0, os.path.join(RACINE, "code"))
 import alto_arkindex as A  # noqa: E402  (lecture du tableur LOT_1)
 
 MOYENNE = np.array([0.485, 0.456, 0.406], dtype=np.float32)

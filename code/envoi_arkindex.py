@@ -1,7 +1,7 @@
 """
 Envoie un numéro du Petit Parisien dans le projet Arkindex de pictoria-doc.
 
-Usage : python3 envoi_arkindex.py 1940-10-09 [--sans-alto]
+Usage : python3 code/envoi_arkindex.py 1940-10-09 [--sans-alto]
 
 Crée, signés par un worker run utilisateur (supprimables d'un coup avec DestroyWorkerResults) :
   dossier « Le Petit Parisien 1940-10-09 » (+ métadonnées date, ARK, lien Gallica)

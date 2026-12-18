@@ -14,7 +14,7 @@ from PIL import Image, ImageFile
 import alto_arkindex as A
 
 ImageFile.LOAD_TRUNCATED_IMAGES = True   # FRAN_0568_000289_L.jpg a une fin abîmée
-RACINE = os.path.dirname(os.path.abspath(__file__))
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # racine du projet (ce script est dans code/)
 SOURCES = ("similarite_out", "similarite_test")
 
 

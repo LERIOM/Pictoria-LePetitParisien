@@ -2,7 +2,7 @@
 Récupère l'OCR ALTO de Gallica pour Le Petit Parisien (oct.-déc. 1940), page par page,
 par l'API officielle openapi.bnf.fr (RequestDigitalElement).
 
-Usage : python3 alto_1940.py
+Usage : python3 code/alto_1940.py
 Sortie : alto_1940/<date>/page_NN.xml, réencodés en UTF-8.
 
 Les ALTO de Gallica se déclarent en ISO-8859-1 mais sont en UTF-8 : la déclaration

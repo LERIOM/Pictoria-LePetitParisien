@@ -1,7 +1,7 @@
 """
 Page de suivi locale des traitements du projet Petit Parisien.
 
-Usage : python3 suivi.py      puis ouvrir http://127.0.0.1:8765
+Usage : python3 code/suivi.py      puis ouvrir http://127.0.0.1:8765
 La page se met à jour toute seule toutes les 5 secondes. Le jeton Arkindex reste côté serveur.
 """
 import glob
@@ -12,14 +12,16 @@ import time
 import unicodedata
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 import requests
 
 import visionneuse
+import visionneuse_contexte
+import visionneuse_fiches
 
 PORT = 8765
-RACINE = os.path.dirname(os.path.abspath(__file__))
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # racine du projet (ce script est dans code/)
 TOTAL_PAGES = 338
 NUMEROS_ARKINDEX = 83          # tous sauf le 8/10, déjà importé en PDF dans le projet
 BASE = "https://pictoria-doc.huma-num.fr/api/v1"
@@ -40,7 +42,7 @@ def compter(motif):
 
 def journal_envoi():
     """Lit envoi_arkindex_tout.log : numéros traités, en cours, erreurs, durée moyenne."""
-    f = chemin("envoi_arkindex_tout.log")
+    f = chemin("journaux", "envoi_arkindex_tout.log")
     if not os.path.exists(f):
         return {"etat": "absent"}
     blocs, courant = [], None
@@ -143,7 +145,7 @@ def illustrations_recentes(n=12):
 def similarite():
     """Avancement de similarite.py (journal similarite_complet.log) puis bilan de similarite_out/resultats.json."""
     out = {"lignes": [], "bilan": None, "evaluation": None}
-    f = chemin("similarite_complet.log")
+    f = chemin("journaux", "similarite_complet.log")
     if os.path.exists(f):
         out["lignes"] = [l.rstrip() for l in open(f, encoding="utf-8", errors="replace") if l.strip()][-4:]
     r = chemin("similarite_out", "resultats.json")
@@ -243,12 +245,15 @@ maj(); setInterval(maj,5000);
 
 
 class Gestion(BaseHTTPRequestHandler):
-    def envoyer(self, code, type_, corps):
+    def envoyer(self, code, type_, corps, cache=False):
         self.send_response(code)
         self.send_header("Content-Type", type_)
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", "max-age=3600" if cache else "no-store")
         self.end_headers()
         self.wfile.write(corps)
+
+    def envoyer_json(self, code, donnees):
+        self.envoyer(code, "application/json", json.dumps(donnees, ensure_ascii=False).encode())
 
     def do_GET(self):
         url = urlparse(self.path).path
@@ -258,6 +263,37 @@ class Gestion(BaseHTTPRequestHandler):
             return self.envoyer(200, "application/json", json.dumps(etat(), ensure_ascii=False).encode())
         if url == "/similarite":
             return self.envoyer(200, "text/html; charset=utf-8", visionneuse.PAGE.encode())
+        if url == "/contexte":
+            return self.envoyer(200, "text/html; charset=utf-8", visionneuse_contexte.PAGE.encode())
+        if url == "/contexte.json":
+            return self.envoyer(200, "application/json",
+                                json.dumps(visionneuse_contexte.donnees(), ensure_ascii=False).encode())
+        if url == "/fiches":
+            return self.envoyer(200, "text/html; charset=utf-8", visionneuse_fiches.PAGE.encode())
+        if url == "/fiches.json":
+            return self.envoyer(200, "application/json",
+                                json.dumps(visionneuse_fiches.donnees(), ensure_ascii=False).encode())
+        if url == "/valider":
+            import validation
+            return self.envoyer(200, "text/html; charset=utf-8", validation.PAGE.encode())
+        if url == "/valider.json":
+            import validation
+            return self.envoyer_json(200, validation.donnees())
+        if url.startswith("/restaure/") and url.endswith(".jpg"):
+            import validation
+            taille = parse_qs(urlparse(self.path).query).get("taille", ["normal"])[0]
+            data = validation.restauree(unquote(url[len("/restaure/"):-4]), taille)
+            if data:
+                return self.envoyer(200, "image/jpeg", data, cache=True)
+        if url.startswith("/zone/") and url.endswith(".jpg"):
+            data = visionneuse_fiches.zone(unquote(url[len("/zone/"):-4]))
+            if data:
+                return self.envoyer(200, "image/jpeg", data)
+        if url.startswith("/page/") and url.endswith(".jpg"):
+            morceaux = url[len("/page/"):-4].split("/")
+            data = visionneuse_contexte.page_vignette(*morceaux) if len(morceaux) == 2 else None
+            if data:
+                return self.envoyer(200, "image/jpeg", data)
         if url == "/similarite.json":
             return self.envoyer(200, "application/json", json.dumps(visionneuse.donnees(), ensure_ascii=False).encode())
         if url.startswith("/original/") and url.endswith(".jpg"):
@@ -271,6 +307,34 @@ class Gestion(BaseHTTPRequestHandler):
             if f.startswith(base + os.sep) and f.endswith(".jpg") and os.path.isfile(f):
                 return self.envoyer(200, "image/jpeg", open(f, "rb").read())
         self.envoyer(404, "text/plain", b"introuvable")
+
+    def do_POST(self):
+        """Décisions de relecture (page /valider). Le serveur n'écoute que 127.0.0.1 ; on refuse en plus les requêtes
+        venues d'une autre page (Origin) et tout ce qui n'est pas du JSON, qu'un formulaire d'un autre site ne peut pas envoyer."""
+        url = urlparse(self.path).path
+        origine = self.headers.get("Origin")
+        if origine and origine not in (f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"):
+            return self.envoyer_json(403, {"erreur": "origine refusée"})
+        if (self.headers.get("Content-Type") or "").split(";")[0].strip() != "application/json":
+            return self.envoyer_json(415, {"erreur": "JSON attendu"})
+        taille = int(self.headers.get("Content-Length") or 0)
+        if taille > 100_000:
+            return self.envoyer_json(413, {"erreur": "requête trop grosse"})
+        try:
+            corps = json.loads(self.rfile.read(taille) or b"{}")
+        except ValueError:
+            return self.envoyer_json(400, {"erreur": "JSON illisible"})
+        import validation
+        try:
+            if url == "/valider/decision":
+                return self.envoyer_json(200, {"decision": validation.decider(corps)})
+            if url == "/valider/tableur":
+                return self.envoyer_json(200, validation.tableur())
+        except ValueError as e:
+            return self.envoyer_json(400, {"erreur": str(e)})
+        except PermissionError:
+            return self.envoyer_json(409, {"erreur": "Le tableur est ouvert ailleurs : ferme-le, puis recommence."})
+        self.envoyer_json(404, {"erreur": "introuvable"})
 
     def log_message(self, *a):
         pass
