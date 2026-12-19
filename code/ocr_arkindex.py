@@ -8,8 +8,6 @@ indépendante de Claude pour vérifier les citations des fiches (contexte_v2.py,
   python code/ocr_arkindex.py lancer      crée les zones manquantes et lance LightOn
   python code/ocr_arkindex.py etat        état du traitement dans Arkindex
   python code/ocr_arkindex.py recuperer   récupère les transcriptions (contexte_v2/ocr_arkindex.json)
-  python code/ocr_arkindex.py mesurer     part des citations des fiches retrouvées dans chaque OCR, erreurs sur les
-                                     légendes de référence (tests/reference)
 
 Pourquoi des zones et pas les pages entières : une page (3432 x 4800 px) ramenée aux 2048 px du modèle
 devient illisible, et LightOn lit ~35 jetons/s sur l'unique GPU : les 338 pages en morceaux prendraient
@@ -157,49 +155,5 @@ def recuperer():
     print(f"{n} transcriptions récupérées ; {sum(1 for z in etat['zones'].values() if not z.get('texte'))} manquantes")
 
 
-def mesurer():
-    """Chaque citation gardée dans les fiches est cherchée dans une seule source à la fois : OCR LightOn de la zone
-    (Arkindex), OCR Gallica de la page, lecture de la zone par Claude. Seuil : celui du contrôle (0,8)."""
-    sys.path.insert(0, os.path.join(RACINE, "tests"))
-    import alto_arkindex as A
-    import contexte_v2 as C
-    from ocr_zones import cer_meilleure_fenetre
-    zones = charger({"zones": {}})["zones"]
-    fiches = json.load(open(FICHES))
-    compte = {"lighton": 0, "gallica": 0, "claude": 0, "lighton_ou_gallica": 0}
-    n = 0
-    for k, f in fiches.items():
-        texte = (zones.get(k) or {}).get("texte")
-        if not texte:
-            continue
-        p = A.lire_page(C.chemin_alto(f["date_publication"], f["page"]))
-        gallica = C.texte_colonnes(p["blocs"], p["largeur"])
-        lecture = json.dumps(f["lecture"], ensure_ascii=False)
-        fi = f["fiche"]
-        citations = [fi[c]["preuve"] for c in ("evenement", "lieu", "date_evenement") if fi[c].get("valeur") and fi[c].get("preuve")]
-        citations += [x["preuve"] for x in fi["personnes"] if x.get("preuve")]
-        for c in citations:
-            n += 1
-            ok = {nom: C.score_citation(c, [src]) >= C.SEUIL_PREUVE for nom, src in
-                  (("lighton", texte), ("gallica", gallica), ("claude", lecture))}
-            ok["lighton_ou_gallica"] = ok["lighton"] or ok["gallica"]
-            for nom in compte:
-                compte[nom] += ok[nom]
-    print(f"{n} citations gardées dans {sum(1 for k in fiches if (zones.get(k) or {}).get('texte'))} fiches")
-    for nom, v in compte.items():
-        print(f"  retrouvées dans {nom:<20} {v:>4}  ({v / max(1, n):.0%})")
-    ref = json.load(open(os.path.join(RACINE, "tests", "reference", "descriptions_reference.json")))
-    cer = []
-    for r in ref:
-        k = f"{r['original']}|{r['illustration']}"
-        if (zones.get(k) or {}).get("texte"):
-            cer.append(cer_meilleure_fenetre(r["legende_imprimee"], zones[k]["texte"]))
-    if cer:
-        print(f"légendes de référence : {len(cer)}, caractères faux LightOn moyenne {sum(cer) / len(cer):.1%}, "
-              f"médiane {sorted(cer)[len(cer) // 2]:.1%}")
-    resultat = {"citations": n, **compte, "cer_legendes_reference": cer}
-    json.dump(resultat, open(os.path.join(RACINE, "contexte_v2", "mesure_ocr_arkindex.json"), "w"), indent=1)
-
-
 if __name__ == "__main__":
-    {"lancer": lancer, "etat": etat_process, "recuperer": recuperer, "mesurer": mesurer}[sys.argv[1] if len(sys.argv) > 1 else "etat"]()
+    {"lancer": lancer, "etat": etat_process, "recuperer": recuperer}[sys.argv[1] if len(sys.argv) > 1 else "etat"]()
