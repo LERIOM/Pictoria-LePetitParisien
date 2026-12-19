@@ -40,3 +40,6 @@ presentation/*.pptx
 rendu_archivistes/**/*.xlsx
 rendu_archivistes/**/*.pptx
 rendu_archivistes/**/*.pdf
+
+# Réglages locaux de l’app Claude (chemins de cette machine)
+.claude/

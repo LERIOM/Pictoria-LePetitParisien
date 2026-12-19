@@ -143,20 +143,34 @@ Couleur des cases : **jaune** = cité et vérifié dans le journal, **bleu** = d
 ## Organisation du dossier
 
 ```
-├── code/                  les scripts (pipeline.py enchaîne tout)
-├── tests/                 base de référence et mesures
-├── presentation/          présentation de fin de hackathon et ses images
-├── rendu_archivistes/     le rendu : tableur, présentation, exemple, liste à relire
-├── docs/                  documentation et images de ce README
-├── journaux/              journaux des téléchargements et des calculs
+Pictoria-LePetitParisien/
+├── README.md
+├── requirements.txt
+├── issues_1940.xml          liste des numéros du journal sur Gallica (identifiants ark)
 │
-│   données, hors git :
-├── LOT_1/                 les 401 négatifs et les tableurs des Archives (1,7 Go)
-├── petit_parisien_1940/   pages du journal (2,2 Go)
-├── alto_1940/             texte OCR Gallica (ALTO)
+├── code/                    les scripts ; pipeline.py enchaîne les 10 étapes
+├── tests/                   base de référence et mesures
+│   └── reference/
+├── presentation/            présentation de fin de hackathon
+│   ├── logos/
+│   └── images/              images générées (hors git)
+├── rendu_archivistes/       le rendu : tableur, présentation, exemple, liste à relire
+│   ├── 1_tableur/
+│   ├── 2_presentation/
+│   └── 3_exemple/
+└── docs/                    documentation, images de ce README
+```
+
+Données et sorties de calcul, hors git (à copier à la racine) :
+
+```
+├── LOT_1/                   les 401 négatifs et les tableurs des Archives (1,7 Go)
+├── petit_parisien_1940/     pages du journal (2,2 Go)
+├── alto_1940/               texte OCR Gallica (ALTO)
 ├── illustrations_arkindex/  illustrations découpées
-├── similarite_out/        appariements journal ↔ négatifs
-└── contexte_v2/           fiches, OCR Arkindex, descriptions visuelles, relecture
+├── similarite_out/          appariements journal ↔ négatifs
+├── contexte_v2/             fiches, OCR Arkindex, descriptions visuelles, relecture
+└── planches_pdf/            planches PDF d'exemple
 ```
 
 Tous les scripts se lancent depuis la racine du projet : `.venv/bin/python code/<script>.py`.
@@ -425,7 +439,6 @@ finale, retouchée à la main, est `Pictoria_Le_Petit_Parisien_1940.pptx` : le s
 | `suivi.py` + `visionneuse.py` | Page de suivi et table lumineuse |
 | `visionneuse_fiches.py` | Page `/fiches` : avant, après, référence |
 | `validation.py` | Page `/valider` : relecture des descriptions, décisions reportées dans le tableur |
-| `contexte_claude.py` + `visionneuse_contexte.py` | Première méthode (citations brutes de l'OCR), remplacée par la v2 |
 
 Tests (`tests/`) : `ocr_zones.py` (comparaison des OCR sur les zones de contexte), `evaluer_contexte.py` (fiches
 contre la référence), `test_clustering.py` (regroupement par séance).
