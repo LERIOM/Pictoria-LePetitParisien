@@ -143,20 +143,30 @@ Couleur des cases : **jaune** = cité et vérifié dans le journal, **bleu** = d
 ## Organisation du dossier
 
 ```
-├── code/                  les scripts (pipeline.py enchaîne tout)
-├── tests/                 base de référence et mesures
-├── presentation/          présentation de fin de hackathon et ses images
-├── rendu_archivistes/     le rendu : tableur, présentation, exemple, liste à relire
-├── docs/                  documentation et images de ce README
-├── journaux/              journaux des téléchargements et des calculs
+Pictoria-LePetitParisien/
+├── README.md
+├── requirements.txt
+├── issues_1940.xml          liste des numéros du journal sur Gallica (identifiants ark)
 │
-│   données, hors git :
-├── LOT_1/                 les 401 négatifs et les tableurs des Archives (1,7 Go)
-├── petit_parisien_1940/   pages du journal (2,2 Go)
-├── alto_1940/             texte OCR Gallica (ALTO)
+├── code/                    les scripts ; pipeline.py enchaîne les 10 étapes
+├── presentation/            la présentation de fin de hackathon (PDF)
+├── rendu_archivistes/       le rendu : tableur, présentation, exemple, liste à relire
+│   ├── 1_tableur/
+│   ├── 2_presentation/
+│   └── 3_exemple/
+└── docs/                    documentation, images de ce README
+```
+
+Données et sorties de calcul, hors git (à copier à la racine) :
+
+```
+├── LOT_1/                   les 401 négatifs et les tableurs des Archives (1,7 Go)
+├── petit_parisien_1940/     pages du journal (2,2 Go)
+├── alto_1940/               texte OCR Gallica (ALTO)
 ├── illustrations_arkindex/  illustrations découpées
-├── similarite_out/        appariements journal ↔ négatifs
-└── contexte_v2/           fiches, OCR Arkindex, descriptions visuelles, relecture
+├── similarite_out/          appariements journal ↔ négatifs
+├── contexte_v2/             fiches, OCR Arkindex, descriptions visuelles, relecture
+└── planches_pdf/            planches PDF d'exemple
 ```
 
 Tous les scripts se lancent depuis la racine du projet : `.venv/bin/python code/<script>.py`.
@@ -177,7 +187,6 @@ python3 -m venv .venv
 Pages locales :
 - **http://127.0.0.1:8765** : suivi des traitements ;
 - **/similarite** : la table lumineuse, chaque coupure de journal à côté de son négatif ;
-- **/fiches** : pour chaque photo, l'inventaire (avant), la fiche citée (après) et la fiche de référence ;
 - **/valider** : la relecture des 401 descriptions.
 
 Les données lourdes ne sont pas dans git : copier `LOT_1/` (1,7 Go) et `illustrations_arkindex/` (266 Mo) à la
@@ -340,9 +349,10 @@ tirée du journal, **sans aucune information fausse**.
    - les noms propres de la description absents du texte sont signalés « à relire » ;
    - si un fait a été retiré, la description est réécrite à partir des seuls champs prouvés.
 
-**Base de référence (`tests/reference/`).** 20 photos (10 « dev » pour régler la méthode, 10 « test » pour la
-mesurer), rédigées par Claude pendant la session de travail, pas encore relues par un humain (voir
-[Limites connues](#limites-connues)).
+**Base de référence.** 20 photos (10 « dev » pour régler la méthode, 10 « test » pour la mesurer), rédigées par
+Claude pendant la session de travail, pas encore relues par un humain (voir [Limites connues](#limites-connues)).
+Les scripts d'évaluation et la base de référence ne sont plus dans le dépôt : ils restent dans l'historique git
+(commit `9cdbcc7`, dossier `tests/`).
 
 | Re-OCR des légendes (caractères faux, contre la référence) | Moyenne |
 |---|---|
@@ -362,18 +372,16 @@ mesurer), rédigées par Claude pendant la session de travail, pas encore relues
 une personne nommée 50, contexte d'article mis à part 9. Faits retirés : 2 fiches. Alertes « à relire » : 3.
 
 ```bash
-.venv/bin/python code/contexte_v2.py reference          # les 20 photos de référence
 .venv/bin/python code/contexte_v2.py tout               # toutes les paires (saute celles déjà faites)
 .venv/bin/python code/contexte_v2.py recontroler        # rejoue le contrôle sur les fiches existantes
 .venv/bin/python code/contexte_v2.py bilan              # statistiques des fiches
-.venv/bin/python tests/evaluer_contexte.py              # mesure contre la référence (+ juge, ~0,35 $)
 ```
 
 ## Négatifs jamais publiés
 
 - **Séance** (`code/excel_descriptions.py`) : un négatif voisin (écart de numéro ≤ 2) et ressemblant (cosinus ≥ 0,7)
   d'un négatif publié reprend le reportage, le lieu et la date, marqués « à valider », jamais les noms ni l'événement
-  de la photo publiée ; 16 négatifs, contrôle 16 sur 18 (`tests/test_clustering.py`).
+  de la photo publiée ; 16 négatifs, contrôle 16 sur 18.
 - **Image** (`code/description_visuelle.py`) : ce qui se voit, sans nom, lieu ni date sauf s'ils sont écrits sur la
   plaque. Sur les 20 photos de référence, jugé par Claude : 15 justes sur 20 au premier essai (erreurs de main gauche
   ou droite, de comptes exacts), 20 sur 20 après avoir interdit ces détails. 8,07 $ pour les 293.
@@ -399,13 +407,6 @@ par », « Date de relecture », « Commentaire de relecture ». Elles ne se con
 proposition sur fond mauve ; une description rejetée est vidée. Décisions : `contexte_v2/validations.json`,
 historique : `contexte_v2/validations_journal.jsonl`.
 
-## Présentation
-
-`presentation/` : `images.py` et `correspondances.py` (images), `chiffres.py` (tous les chiffres, recalculés depuis
-les sorties), `construire_presentation.js` (pptxgenjs) → `Pictoria_Le_Petit_Parisien_1940_genere.pptx`. La version
-finale, retouchée à la main, est `Pictoria_Le_Petit_Parisien_1940.pptx` : le script ne l'écrase pas.
-`capture_page.swift` capture la page de relecture avec WebKit.
-
 ## Tous les scripts (`code/`)
 
 | Script | Rôle |
@@ -418,17 +419,12 @@ finale, retouchée à la main, est `Pictoria_Le_Petit_Parisien_1940.pptx` : le s
 | `recuperer_illustrations.py <date>` | Récupère les figures découpées par Arkindex, avec `index.json` |
 | `similarite.py` | Appariement illustrations ↔ originaux |
 | `contexte_v2.py` | Fiche de contexte vérifiée pour chaque photo retrouvée |
-| `ocr_arkindex.py` | OCR LightOn des zones de contexte dans Arkindex ; `mesurer` : part des citations retrouvées dans chaque OCR |
+| `ocr_arkindex.py` | OCR LightOn des zones de contexte dans Arkindex |
 | `description_visuelle.py` | Description visuelle des négatifs non publiés |
 | `excel_descriptions.py` | Écrit les descriptions dans une copie du tableur LOT_1 |
 | `planche_pdf.py <original>` | Planche PDF : négatif brut, zone gardée par le journal, version restaurée, fiche |
 | `suivi.py` + `visionneuse.py` | Page de suivi et table lumineuse |
-| `visionneuse_fiches.py` | Page `/fiches` : avant, après, référence |
 | `validation.py` | Page `/valider` : relecture des descriptions, décisions reportées dans le tableur |
-| `contexte_claude.py` + `visionneuse_contexte.py` | Première méthode (citations brutes de l'OCR), remplacée par la v2 |
-
-Tests (`tests/`) : `ocr_zones.py` (comparaison des OCR sur les zones de contexte), `evaluer_contexte.py` (fiches
-contre la référence), `test_clustering.py` (regroupement par séance).
 
 Documentation (`docs/`) : `arkindex_api_possibilites.md` (ce que permet l'API Arkindex de pictoria-doc) ;
 `evaluation_ocr/echantillon_gallica.json` (12 blocs relus : l'OCR Gallica fait 8,1 % de caractères faux sur le texte

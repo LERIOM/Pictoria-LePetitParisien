@@ -17,8 +17,6 @@ from urllib.parse import parse_qs, unquote, urlparse
 import requests
 
 import visionneuse
-import visionneuse_contexte
-import visionneuse_fiches
 
 PORT = 8765
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # racine du projet (ce script est dans code/)
@@ -263,16 +261,6 @@ class Gestion(BaseHTTPRequestHandler):
             return self.envoyer(200, "application/json", json.dumps(etat(), ensure_ascii=False).encode())
         if url == "/similarite":
             return self.envoyer(200, "text/html; charset=utf-8", visionneuse.PAGE.encode())
-        if url == "/contexte":
-            return self.envoyer(200, "text/html; charset=utf-8", visionneuse_contexte.PAGE.encode())
-        if url == "/contexte.json":
-            return self.envoyer(200, "application/json",
-                                json.dumps(visionneuse_contexte.donnees(), ensure_ascii=False).encode())
-        if url == "/fiches":
-            return self.envoyer(200, "text/html; charset=utf-8", visionneuse_fiches.PAGE.encode())
-        if url == "/fiches.json":
-            return self.envoyer(200, "application/json",
-                                json.dumps(visionneuse_fiches.donnees(), ensure_ascii=False).encode())
         if url == "/valider":
             import validation
             return self.envoyer(200, "text/html; charset=utf-8", validation.PAGE.encode())
@@ -286,12 +274,8 @@ class Gestion(BaseHTTPRequestHandler):
             if data:
                 return self.envoyer(200, "image/jpeg", data, cache=True)
         if url.startswith("/zone/") and url.endswith(".jpg"):
-            data = visionneuse_fiches.zone(unquote(url[len("/zone/"):-4]))
-            if data:
-                return self.envoyer(200, "image/jpeg", data)
-        if url.startswith("/page/") and url.endswith(".jpg"):
-            morceaux = url[len("/page/"):-4].split("/")
-            data = visionneuse_contexte.page_vignette(*morceaux) if len(morceaux) == 2 else None
+            import validation
+            data = validation.zone(unquote(url[len("/zone/"):-4]))
             if data:
                 return self.envoyer(200, "image/jpeg", data)
         if url == "/similarite.json":

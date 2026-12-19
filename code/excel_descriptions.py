@@ -39,7 +39,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # racine du projet (ce script est dans code/)
 SORTIE = os.path.join(RACINE, "LOT_1", "FRAN_RCL_0568_Petit_Parisien_11AR_lot1_descriptions.xlsx")
-ECART, SEUIL = 2, 0.7          # clustering validé par tests/test_clustering.py
+ECART, SEUIL = 2, 0.7          # règles du regroupement par séance (contrôle : 16 séances justes sur 18)
 LIGNE_ENTETE = 11
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -92,7 +92,7 @@ def arks():
 
 
 def groupes_seances(originaux):
-    """Composantes connexes : numéros proches ET images proches (mêmes règles que tests/test_clustering.py)."""
+    """Composantes connexes : numéros proches ET images proches."""
     ids = [o["id"] for o in originaux]
     num = np.array([int(i[10:16]) for i in ids])
     E = np.load(os.path.join(RACINE, "similarite_out", "empreintes_originaux.npy")).astype(np.float32)[:, 0]

@@ -168,6 +168,14 @@ def restauree(orig, taille="normal"):
     return open(cache, "rb").read()
 
 
+def zone(nom):
+    """Image de la zone du journal autour d'une photo : <original>__<date>_<illustration>."""
+    if not re.fullmatch(r"FRAN_\d{4}_\d{6}_L(__1940-\d\d-\d\d_p\d+_IL\d+)?", nom):
+        return None
+    f = os.path.join(RACINE, "contexte_v2", "zones", f"{nom}.jpg")
+    return open(f, "rb").read() if os.path.isfile(f) else None
+
+
 PAGE = r"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Relecture des descriptions, Petit Parisien 1940</title>

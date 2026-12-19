@@ -14,8 +14,6 @@ Pour chaque publication (original ↔ illustration du journal) :
                les noms propres de la description doivent venir des sources. Ce qui n'est pas prouvé est
                retiré de la fiche publiée et noté dans « retires ».
 
-  python code/contexte_v2.py reference              les 20 photos de tests/reference
-  python code/contexte_v2.py reference dev          seulement le groupe dev (ou test)
   python code/contexte_v2.py tout                   toutes les photos retrouvées (saute celles déjà faites)
   python code/contexte_v2.py FRAN_0568_000237_L …   des originaux précis
   python code/contexte_v2.py recontroler            rejoue seulement le contrôle (sans API)
@@ -535,15 +533,7 @@ def main(args):
     import anthropic
     originaux, ills = charger_resultats()
     taches = []
-    if args and args[0] == "reference":
-        ref = json.load(open(os.path.join(RACINE, "tests", "reference", "descriptions_reference.json")))
-        groupe = args[1] if len(args) > 1 else None
-        for r in ref:
-            if groupe and r["groupe"] != groupe:
-                continue
-            o = originaux[r["original"]]
-            taches.append((o, next(p for p in o["publications"] if p["illustration"] == r["illustration"])))
-    elif args and args[0] == "tout":
+    if args and args[0] == "tout":
         taches = [(o, p) for o in originaux.values() for p in o["publications"]]
     else:
         taches = [(originaux[a], originaux[a]["publications"][0]) for a in args]

@@ -6,9 +6,8 @@ seulement ce qui se voit. Aucun nom de personne, aucun lieu, aucune date, aucun 
 écrits lisiblement dans l'image (enseigne, affiche, plaque) : ils sont alors recopiés dans « texte_lisible ».
 Contrôle en code : tout nom propre de la description absent du texte lisible est signalé « à vérifier ».
 
-  python code/description_visuelle.py reference   les 20 photos de tests/reference, SANS le journal, notées par un juge
   python code/description_visuelle.py tout        tous les négatifs sans fiche du journal (saute ceux déjà faits)
-Sortie : contexte_v2/descriptions_visuelles.json, tests/reference/evaluation_visuelle.json
+Sortie : contexte_v2/descriptions_visuelles.json
 """
 import concurrent.futures as cf
 import base64
@@ -29,8 +28,6 @@ from planche_pdf import restaurer
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # racine du projet (ce script est dans code/)
 SORTIE = os.path.join(RACINE, "contexte_v2", "descriptions_visuelles.json")
-EVAL = os.path.join(RACINE, "tests", "reference", "evaluation_visuelle.json")
-REF = os.path.join(RACINE, "tests", "reference", "descriptions_reference.json")
 verrou = threading.Lock()
 
 SCHEMA = {"type": "object", "additionalProperties": False,
@@ -59,25 +56,6 @@ précis (gauche, droit) ; pas de sens de déplacement ; ne dis qui tient quoi qu
 l'image (« à gauche de l'image ») est permise.
 - Signale un numéro ou une inscription manuscrite sur la plaque. Ne décris pas les rayures et taches de la plaque, \
 sauf si elles cachent une partie de la scène."""
-
-JUGE = """Tu contrôles une description automatique d'une photographie d'archives. Tu as la photo, une description \
-de RÉFÉRENCE vérifiée par un humain, et la description CANDIDATE, écrite sans aucun texte d'accompagnement.
-
-Relève dans la CANDIDATE :
-- affirmations_fausses : ce qui est contredit par la photo ou par la référence (compte, vêtement, objet, action…) ;
-- identifications_non_prouvees : tout nom de personne, de lieu, d'événement ou date qui n'est pas lisible dans la \
-photo ;
-- manques_importants : le sujet principal ou un élément majeur présent dans la référence et absent de la candidate.
-Verdict : « correct » (aucune affirmation fausse ni identification non prouvée, sujet principal présent), \
-« partiel » (pas de faux mais sujet principal manquant ou très incomplet), « faux » (au moins une affirmation fausse \
-ou une identification non prouvée)."""
-
-SCHEMA_JUGE = {"type": "object", "additionalProperties": False,
-               "required": ["affirmations_fausses", "identifications_non_prouvees", "manques_importants", "verdict"],
-               "properties": {"affirmations_fausses": {"type": "array", "items": {"type": "string"}},
-                              "identifications_non_prouvees": {"type": "array", "items": {"type": "string"}},
-                              "manques_importants": {"type": "array", "items": {"type": "string"}},
-                              "verdict": {"type": "string", "enum": ["correct", "partiel", "faux"]}}}
 
 # mots à majuscule qui ne sont pas des noms propres
 COMMUNS = {"le", "la", "les", "un", "une", "des", "au", "aux", "a", "en", "sur", "dans", "de", "du", "il", "elle",
@@ -124,17 +102,6 @@ def decrire(client, original_id):
     return d
 
 
-def juger(client, original_id, reference, candidate):
-    couts = []
-    v = C.appel(client, couts, max_tokens=8000, output_config={"effort": "medium", "format": {
-        "type": "json_schema", "schema": SCHEMA_JUGE}}, messages=[{"role": "user", "content": [
-            C.bloc_image(image_restauree(original_id)),
-            {"type": "text", "text": f"{JUGE}\n\nRÉFÉRENCE :\n{reference}\n\nCANDIDATE :\n"
-                                     f"{json.dumps(candidate, ensure_ascii=False, indent=1)}"}]}])
-    v["cout_dollars"] = round(sum(couts), 4)
-    return v
-
-
 def charger(chemin):
     return json.load(open(chemin)) if os.path.exists(chemin) else {}
 
@@ -147,31 +114,6 @@ def en_parallele(fonction, elements, n=6):
                 yield futurs[f], f.result()
             except Exception as ex_:   # une erreur ne bloque pas le lot : relancer reprend les manquants
                 print(f"  {futurs[f]} : erreur {ex_}")
-
-
-def reference():
-    import anthropic
-    client = anthropic.Anthropic()
-    ref = {r["original"]: r for r in json.load(open(REF))}
-    res = {}
-    for o, d in en_parallele(lambda o: decrire(client, o), sorted(ref)):
-        res[o] = {"groupe": ref[o]["groupe"], "candidate": d}
-    for o, v in en_parallele(lambda o: juger(client, o, ref[o]["ce_qu_on_voit"], res[o]["candidate"]), sorted(res)):
-        res[o]["juge"] = v
-    json.dump(res, open(EVAL, "w"), ensure_ascii=False, indent=1)
-    cout = sum(r["candidate"]["cout_dollars"] + r.get("juge", {}).get("cout_dollars", 0) for r in res.values())
-    for g in ("dev", "test"):
-        rs = [r for r in res.values() if r["groupe"] == g and "juge" in r]
-        verdicts = {k: sum(1 for r in rs if r["juge"]["verdict"] == k) for k in ("correct", "partiel", "faux")}
-        print(f"{g} : {verdicts} ; affirmations fausses {sum(len(r['juge']['affirmations_fausses']) for r in rs)} ; "
-              f"identifications non prouvées {sum(len(r['juge']['identifications_non_prouvees']) for r in rs)} ; "
-              f"alertes du contrôle {sum(1 for r in rs if r['candidate']['alertes'])}")
-    for o, r in sorted(res.items()):
-        j = r.get("juge", {})
-        if j.get("verdict") != "correct" or r["candidate"]["alertes"]:
-            print(f"  {o[10:16]} {j.get('verdict')} faux={j.get('affirmations_fausses')} "
-                  f"ident={j.get('identifications_non_prouvees')} alertes={r['candidate']['alertes']}")
-    print(f"coût : {cout:.2f} $")
 
 
 def tout():
@@ -194,4 +136,4 @@ def tout():
 
 
 if __name__ == "__main__":
-    {"reference": reference, "tout": tout}[sys.argv[1]]()
+    {"tout": tout}[sys.argv[1] if len(sys.argv) > 1 else "tout"]()
